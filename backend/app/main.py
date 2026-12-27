@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from app.api import admin, applications, auth
+from app.api import admin, auth, learning
 from app.core.config import settings
 from app.core.database import get_db
 from app.core.security import SecurityAndRateLimitMiddleware
@@ -20,7 +20,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="Экспертиза-Сириус API",
+    title="Информатика 1 курс API",
     version="1.0.0",
     lifespan=lifespan,
     docs_url="/docs" if settings.DEMO_MODE else None,
@@ -45,5 +45,5 @@ def health_check(db: Session = Depends(get_db)):
 
 
 app.include_router(auth.router)
-app.include_router(applications.router)
+app.include_router(learning.router)
 app.include_router(admin.router)

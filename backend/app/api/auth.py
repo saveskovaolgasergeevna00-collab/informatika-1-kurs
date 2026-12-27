@@ -21,7 +21,7 @@ from app.core.security import (
     verify_password,
 )
 from app.core.seed import DEMO_ACCOUNTS_CATALOG
-from app.models.models import ExpertProfile, User
+from app.models.models import User
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -70,7 +70,7 @@ class ChangePasswordRequest(BaseModel):
 
 def _serialize_user(
     user: User,
-    profile: ExpertProfile | None = None,
+    profile=None,
     db: Session | None = None,
 ) -> dict:
     deputy_name: str | None = None
@@ -84,11 +84,11 @@ def _serialize_user(
         "login": user.login,
         "full_name": user.full_name,
         "role": user.role,
-        "position": user.position,
+        "position": getattr(user, "position", ""),
         "department": user.department,
         "is_active": user.is_active,
-        "is_student": user.is_student,
-        "supervisor_name": user.supervisor_name,
+        "is_student": user.role == "student",
+        "supervisor_name": getattr(user, "supervisor_name", None),
         "expert_profile": {
             "routes": profile.routes,
             "is_chair": profile.is_chair,
@@ -128,7 +128,7 @@ def _issue_session(
         path="/",
     )
 
-    profile = db.scalar(select(ExpertProfile).where(ExpertProfile.user_id == user.id))
+    profile = None
     return {
         "user": _serialize_user(user, profile, db),
         "csrf_token": csrf_token,
@@ -225,9 +225,7 @@ def get_me(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    profile = db.scalar(
-        select(ExpertProfile).where(ExpertProfile.user_id == current_user.id)
-    )
+    profile = None
     return _serialize_user(current_user, profile, db)
 
 
@@ -255,9 +253,7 @@ def update_profile(
     if payload.supervisor_name is not None:
         current_user.supervisor_name = payload.supervisor_name.strip() or None
 
-    profile = db.scalar(
-        select(ExpertProfile).where(ExpertProfile.user_id == current_user.id)
-    )
+    profile = None
     details = {}
     if payload.expert_status is not None and profile is not None and current_user.role in ("chair", "expert"):
         if payload.expert_status not in VALID_EXPERT_SELF_STATUSES:
