@@ -5,6 +5,7 @@ services:
       - no-new-privileges:true
     pids_limit: 128
     mem_limit: 192m
+    cpus: "1.0"
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-informatika}
@@ -62,6 +63,7 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     mem_limit: 256m
+    cpus: "2.5"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     restart: unless-stopped
@@ -92,6 +94,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     mem_limit: 64m
+    cpus: "0.5"
     restart: unless-stopped
     depends_on:
       backend:

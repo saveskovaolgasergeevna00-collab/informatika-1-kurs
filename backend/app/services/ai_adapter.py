@@ -1,3 +1,4 @@
+import math
 import ast
 from collections import OrderedDict
 import hashlib
@@ -10,7 +11,8 @@ import urllib.request
 AI_BASE_URL = os.getenv("AI_BASE_URL", "http://docker.internal")
 AI_MODEL = os.getenv("AI_MODEL", "qwen2.5:1.5b")
 _CPUS = os.cpu_count() or 2
-_SEM = threading.Semaphore(1 if _CPUS <= 4 else 2)
+_CPU_BUDGET = max(1, math.floor(_CPUS * 0.95) - 4)
+_SEM = threading.Semaphore(1)
 _CACHE_LOCK = threading.Lock()
 _CACHE: OrderedDict[str, dict] = OrderedDict()
 _CACHE_MAX = 256
@@ -179,7 +181,7 @@ def chat_with_ai(
                     "temperature": 0.1,
                     "num_ctx": prof["ctx"],
                     "num_predict": prof["pred"],
-                    "num_thread": max(1, prof["cpus"] - 1),
+                    "num_thread": min(prof["cpus"], _CPU_BUDGET),
                 },
             }).encode("utf-8"),
             headers={"Content-Type": "application/json"},
