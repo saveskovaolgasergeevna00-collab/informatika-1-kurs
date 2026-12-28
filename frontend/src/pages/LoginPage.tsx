@@ -103,9 +103,9 @@ export function LoginPage({ onLoggedIn }: { onLoggedIn: (user: UserInfo) => void
         <div className="login-card__brand">
           <SiriusLogo className="login-card__logo" />
           <div>
-            <h1 className="login-card__title">Экспертиза-Сириус</h1>
+            <h1 className="login-card__title">Информатика · 1 курс</h1>
             <p className="login-card__subtitle">
-              Система внутреннего экспертного контроля материалов к открытому опубликованию
+              Учебное пространство: пособия, практика по коду и логический тренажёр
             </p>
           </div>
         </div>
@@ -129,7 +129,7 @@ export function LoginPage({ onLoggedIn }: { onLoggedIn: (user: UserInfo) => void
               setError(null);
             }}
           >
-            Регистрация автора
+            Регистрация студента
           </button>
         </div>
 
@@ -286,7 +286,7 @@ export function LoginPage({ onLoggedIn }: { onLoggedIn: (user: UserInfo) => void
 
         <details className="demo-details">
           <summary className="demo-details__summary">
-            Демо-аккаунты для проверки жюри (пароль: <code>Sirius2026!</code>)
+            Тестовые учебные аккаунты (пароль: <code>SiriusDemo2026!</code>)
           </summary>
           <div className="demo-accounts__grid" style={{ marginTop: '0.75rem' }}>
             {accounts.map((acc) => (
@@ -298,8 +298,8 @@ export function LoginPage({ onLoggedIn }: { onLoggedIn: (user: UserInfo) => void
                 onClick={() => {
                   setMode('login');
                   setLogin(acc.login);
-                  setPassword('Sirius2026!');
-                  void performLogin(acc.login, 'Sirius2026!');
+                  setPassword('SiriusDemo2026!');
+                  void performLogin(acc.login, 'SiriusDemo2026!');
                 }}
               >
                 <span className="demo-account-btn__role">{ROLE_LABELS[acc.role]}</span>

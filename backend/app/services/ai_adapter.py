@@ -140,7 +140,8 @@ def chat_with_ai(
         if static_hits
         else ""
     )
-    topics = ", ".join(allowed_directions) if allowed_directions else "Python, алгоритмы, булева логика"
+    topics = ", ".join(allowed_directions) if allowed_directions else "Python, алгоритмы, структуры данных"
+    rub = "\nКритерии проверки урока:\n" + "\n".join(f"- {str(x)[:200]}" for x in (examples or [])[:5]) if examples else ""
     sys_p = (
         f"Ты анализатор ошибок кода для курса «Информатика 1 курс» (темы: {topics}). "
         "Укажи конкретные проблемные строки кода и кратко обоснуй, в чём ошибка. "
@@ -161,7 +162,7 @@ def chat_with_ai(
         numbered = "\n".join(f"{i}: {ln}" for i, ln in enumerate(code_slice.splitlines(), start=1))
         msgs = [
             {"role": "system", "content": sys_p},
-            {"role": "user", "content": f"Код студента ({language}):\n{numbered}{static_block}"},
+            {"role": "user", "content": f"Код студента ({language}):\n{numbered}{rub}{static_block}"},
         ]
         for h in (history or [])[-4:]:
             if h.get("role") in ("user", "assistant") and h.get("text"):

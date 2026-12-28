@@ -50,7 +50,7 @@ def create_group(payload: GroupCreate, db: Session = Depends(get_db), admin: Use
     grp = StudyGroup(code=payload.code.strip(), title=payload.title.strip(), is_active=True)
     db.add(grp)
     db.flush()
-    db.add(AuditLog(actor_id=admin.id, action="group_created", target_type="group", target_id=str(grp.id)))
+    db.add(AuditLog(user_id=admin.id, action="group_created", entity_type="group", entity_id=str(grp.id)))
     db.commit()
     return {"id": grp.id, "code": grp.code, "title": grp.title}
 
@@ -60,7 +60,7 @@ def create_lesson(payload: LessonCreate, db: Session = Depends(get_db), admin: U
     lesson = Lesson(**payload.model_dump(), is_published=True)
     db.add(lesson)
     db.flush()
-    db.add(AuditLog(actor_id=admin.id, action="lesson_created", target_type="lesson", target_id=str(lesson.id)))
+    db.add(AuditLog(user_id=admin.id, action="lesson_created", entity_type="lesson", entity_id=str(lesson.id)))
     db.commit()
     return {"id": lesson.id, "slug": lesson.slug, "title": lesson.title}
 
@@ -70,7 +70,7 @@ def create_task(payload: TaskCreate, db: Session = Depends(get_db), admin: User 
     task = Task(**payload.model_dump())
     db.add(task)
     db.flush()
-    db.add(AuditLog(actor_id=admin.id, action="task_created", target_type="task", target_id=str(task.id)))
+    db.add(AuditLog(user_id=admin.id, action="task_created", entity_type="task", entity_id=str(task.id)))
     db.commit()
     return {"id": task.id, "lesson_id": task.lesson_id, "title": task.title}
 
@@ -81,11 +81,11 @@ def list_audit_logs(db: Session = Depends(get_db), _admin: User = Depends(_requi
     return [
         {
             "id": r.id,
-            "actor_id": r.actor_id,
+            "actor_id": r.user_id,
             "action": r.action,
-            "target_type": r.target_type,
-            "target_id": r.target_id,
-            "created_at": r.created_at,
+            "target_type": r.entity_type,
+            "target_id": r.entity_id,
+            "created_at": r.timestamp,
         }
         for r in rows
     ]

@@ -82,7 +82,7 @@ def list_lesson_tasks(
             "description_md": t.description_md,
             "starter_code": t.starter_code,
             "language": t.language,
-            "max_code_bytes": t.max_code_bytes,
+            "max_code_bytes": t.max_code_bytes, "rubric": json.loads(t.rubric_json or "[]"),
         }
         for t in tasks
     ]
@@ -118,10 +118,10 @@ def create_submission(
     db.flush()
     db.add(
         AuditLog(
-            actor_id=user.id,
+            user_id=user.id,
             action="submission_created",
-            target_type="submission",
-            target_id=str(sub.id),
+            entity_type="submission",
+            entity_id=str(sub.id),
         )
     )
     db.commit()
@@ -165,7 +165,7 @@ def get_submission(
                 "provider": r.provider,
                 "summary": r.summary,
                 "citations": json.loads(r.citations_json or "[]"),
-                "created_at": r.created_at,
+                "created_at": r.timestamp,
             }
             for r in reviews
         ],
@@ -189,9 +189,11 @@ def analyze_submission(
     language = task.language if task else "python"
     code_hash = hashlib.sha256(sub.code_text.encode("utf-8")).hexdigest()
 
+    rubric = json.loads(task.rubric_json or "[]") if task else []
     res = chat_with_ai(
         app_context=sub.code_text,
         user_message=payload.question,
+        examples=rubric,
         language=language,
     )
     review = AiReview(
@@ -234,10 +236,10 @@ def review_submission(
     )
     db.add(
         AuditLog(
-            actor_id=user.id,
+            user_id=user.id,
             action=f"teacher_verdict_{payload.verdict}",
-            target_type="submission",
-            target_id=str(sub.id),
+            entity_type="submission",
+            entity_id=str(sub.id),
         )
     )
     db.commit()

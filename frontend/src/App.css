@@ -1748,3 +1748,84 @@ a {
     border-bottom: 1px solid var(--sirius-border);
   }
 }
+
+:root {
+  --inf-bg: #f4f7f9;
+  --inf-surface: #ffffff;
+  --inf-surface-alt: #eef3f6;
+  --inf-board: #e8eff3;
+  --inf-grid: #c5d4dd;
+  --inf-border: #d0dce3;
+  --inf-text: #14222c;
+  --inf-muted: #526878;
+  --inf-accent: #0097a7;
+  --inf-accent-soft: #e0f4f7;
+  --inf-on: #0f8a5f;
+  --inf-on-bg: #dcf5ec;
+  --inf-wire-off: #7b909e;
+  --inf-err: #c93b3b;
+  --inf-err-bg: #fdeaea;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --inf-bg: #0f161b;
+    --inf-surface: #162028;
+    --inf-surface-alt: #1d2a34;
+    --inf-board: #101920;
+    --inf-grid: #243542;
+    --inf-border: #2a3c4a;
+    --inf-text: #e6eff5;
+    --inf-muted: #8fa6b5;
+    --inf-accent: #26b7c7;
+    --inf-accent-soft: #13353d;
+    --inf-on: #2ecc8f;
+    --inf-on-bg: #123328;
+    --inf-wire-off: #536978;
+    --inf-err: #f26b6b;
+    --inf-err-bg: #36191c;
+  }
+}
+
+body, .app-shell {
+  background: var(--inf-bg);
+  color: var(--inf-text);
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+.inf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background: var(--inf-surface);
+  border-bottom: 1px solid var(--inf-border);
+}
+
+.inf-logo svg, .inf-logo img {
+  height: 32px;
+  width: auto;
+  display: block;
+}
+
+.inf-btn {
+  background: var(--inf-surface-alt);
+  color: var(--inf-text);
+  border: 1px solid var(--inf-border);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.inf-btn:hover {
+  border-color: var(--inf-accent);
+}
+
+.inf-btn-accent {
+  background: var(--inf-accent);
+  color: #ffffff;
+  border-color: var(--inf-accent);
+}

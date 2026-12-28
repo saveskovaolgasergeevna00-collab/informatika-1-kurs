@@ -35,15 +35,19 @@ export function App() {
 
   return (
     <div className="app-shell">
-      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px', borderBottom: '1px solid #d0d7de' }}>
+      <header className="inf-header">
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <SiriusLogo />
+          <span className="inf-logo"><SiriusLogo /></span>
           <strong>Информатика · 1 курс</strong>
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-          <button type="button" onClick={() => setSection('workspace')}>Курс и задачи</button>
-          <button type="button" onClick={() => setSection('profile')}>Профиль</button>
-          <button type="button" onClick={handleLogout}>Выйти</button>
+          <button type="button" className={section === 'workspace' ? 'inf-btn inf-btn-accent' : 'inf-btn'} onClick={() => setSection('workspace')}>
+            Курс и задачи
+          </button>
+          <button type="button" className={section === 'profile' ? 'inf-btn inf-btn-accent' : 'inf-btn'} onClick={() => setSection('profile')}>
+            Профиль
+          </button>
+          <button type="button" className="inf-btn" onClick={handleLogout}>Выйти</button>
         </div>
       </header>
       <main>
